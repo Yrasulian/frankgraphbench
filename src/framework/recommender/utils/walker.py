@@ -123,8 +123,10 @@ def parallel_random_walks(graph, n_walks: int = 1, walk_len: int = 10, start_nod
         for i in range(workers)
     ]
 
-    start_method = multiprocess.get_start_method(allow_none=True)
-    if start_method == "fork" or start_method is None:
+    # Resolve the real start method: with allow_none=True an unset context
+    # returns None, which on Windows/macOS (spawn) was wrongly treated as fork.
+    start_method = multiprocess.get_start_method()
+    if start_method == "fork":
         # Copy-on-write fast path: the large graph is published as a parent-side
         # global that ``fork`` children inherit without copying. Task args carry
         # only the integer ranges.
