@@ -177,3 +177,7 @@ cython_debug/
 
 .vscode
 .python-version
+
+# Anweisungen fuer KI-Assistenten (nur lokal)
+CLAUDE.md
+.github/copilot-instructions.md
